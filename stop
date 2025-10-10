@@ -1,0 +1,173 @@
+[1mdiff --git a/.idea/misc.xml b/.idea/misc.xml[m
+[1mindex 734a499..0ccd712 100644[m
+[1m--- a/.idea/misc.xml[m
+[1m+++ b/.idea/misc.xml[m
+[36m@@ -1,5 +1,8 @@[m
+ <?xml version="1.0" encoding="UTF-8"?>[m
+ <project version="4">[m
+[32m+[m[32m  <component name="Black">[m
+[32m+[m[32m    <option name="sdkName" value="Python 3.12 (progect1)" />[m
+[32m+[m[32m  </component>[m
+   <component name="ProjectRootManager" version="2" project-jdk-name="Python 3.12 (progect1)" project-jdk-type="Python SDK">[m
+     <output url="file://$PROJECT_DIR$/out" />[m
+   </component>[m
+[1mdiff --git a/file.txt b/file.txt[m
+[1mindex 76813ce..958b162 100644[m
+Binary files a/file.txt and b/file.txt differ
+[1mdiff --git a/main.py b/main.py[m
+[1mindex e69de29..0b8824c 100644[m
+[1m--- a/main.py[m
+[1m+++ b/main.py[m
+[36m@@ -0,0 +1,25 @@[m
+[32m+[m[32md = {}[m
+[32m+[m[32mcount = {}[m
+[32m+[m
+[32m+[m[32mwith open(r"D:\proga2\Python\progect1\textFile", 'r', encoding='utf-8') as inf:[m
+[32m+[m[32m    for line in inf:[m
+[32m+[m[32m        parts = line.strip().split("\t")[m
+[32m+[m[32m        if len(parts) >= 3:[m
+[32m+[m[32m            class_num = int(parts[0])[m
+[32m+[m[32m            height = int(parts[2])[m
+[32m+[m
+[32m+[m[32m            # Добавляем рост к сумме и увеличиваем счетчик[m
+[32m+[m[32m            if class_num not in d:[m
+[32m+[m[32m                d[class_num] = 0[m
+[32m+[m[32m                count[class_num] = 0[m
+[32m+[m
+[32m+[m[32m            d[class_num] += height[m
+[32m+[m[32m            count[class_num] += 1[m
+[32m+[m
+[32m+[m[32m# Вычисляем средний рост для каждого класса[m
+[32m+[m[32mfor class_num in range(1, 12):  # классы от 1 до 11[m
+[32m+[m[32m    if class_num in d and count[class_num] > 0:[m
+[32m+[m[32m        average_height = d[class_num] / count[class_num][m
+[32m+[m[32m        print(f"{class_num} {average_height}")[m
+[32m+[m[32m    else:[m
+[32m+[m[32m        print(f"{class_num} -")[m
+\ No newline at end of file[m
+[1mdiff --git a/textFile b/textFile[m
+[1mindex e69de29..4ff568a 100644[m
+[1m--- a/textFile[m
+[1m+++ b/textFile[m
+[36m@@ -0,0 +1,121 @@[m
+[32m+[m[32m8	Carey	169[m
+[32m+[m[32m4	Ralphs	135[m
+[32m+[m[32m9	Nathan	168[m
+[32m+[m[32m2	Attwood	133[m
+[32m+[m[32m5	Laird	145[m
+[32m+[m[32m4	Forman	145[m
+[32m+[m[32m1	Gustman	125[m
+[32m+[m[32m1	Jacobson	126[m
+[32m+[m[32m10	Dunce	168[m
+[32m+[m[32m6	Benson	156[m
+[32m+[m[32m7	Clifford	155[m
+[32m+[m[32m11	Goodman	174[m
+[32m+[m[32m4	Campbell	140[m
+[32m+[m[32m10	Ralphs	166[m
+[32m+[m[32m11	Edwards	173[m
+[32m+[m[32m2	Brown	133[m
+[32m+[m[32m6	Nyman	154[m
+[32m+[m[32m10	Allford	173[m
+[32m+[m[32m7	Ogden	157[m
+[32m+[m[32m10	Stanley	174[m
+[32m+[m[32m6	Salomon	154[m
+[32m+[m[32m10	Allford	165[m
+[32m+[m[32m1	Backer	125[m
+[32m+[m[32m6	Oldman	157[m
+[32m+[m[32m10	Dickinson	174[m
+[32m+[m[32m6	Pearcy	155[m
+[32m+[m[32m5	Gilson	148[m
+[32m+[m[32m3	Page	139[m
+[32m+[m[32m4	Nicholson	144[m
+[32m+[m[32m2	Mansfield	125[m
+[32m+[m[32m3	Saunder	132[m
+[32m+[m[32m1	Finch	120[m
+[32m+[m[32m7	Flannagan	155[m
+[32m+[m[32m5	Lawman	148[m
+[32m+[m[32m4	Babcock	137[m
+[32m+[m[32m3	Morrison	133[m
+[32m+[m[32m3	Fulton	134[m
+[32m+[m[32m2	Jones	132[m
+[32m+[m[32m8	Farrell	167[m
+[32m+[m[32m6	Michaelson	152[m
+[32m+[m[32m1	Alsopp	127[m
+[32m+[m[32m6	Duncan	156[m
+[32m+[m[32m6	Nicholson	154[m
+[32m+[m[32m1	Sykes	123[m
+[32m+[m[32m10	Jerome	168[m
+[32m+[m[32m6	Hancock	151[m
+[32m+[m[32m5	Saunder	140[m
+[32m+[m[32m4	Bishop	138[m
+[32m+[m[32m6	Dodson	156[m
+[32m+[m[32m9	Oldman	171[m
+[32m+[m[32m1	Barnes	124[m
+[32m+[m[32m8	Page	170[m
+[32m+[m[32m6	Jacobson	160[m
+[32m+[m[32m11	Eddington	174[m
+[32m+[m[32m2	Clifford	126[m
+[32m+[m[32m6	Stevenson	151[m
+[32m+[m[32m2	Birch	135[m
+[32m+[m[32m11	Nicholson	177[m
+[32m+[m[32m2	Jeff	132[m
+[32m+[m[32m8	Nelson	166[m
+[32m+[m[32m4	Brown	141[m
+[32m+[m[32m8	WifKinson	170[m
+[32m+[m[32m4	Wesley	140[m
+[32m+[m[32m5	Jacobson	146[m
+[32m+[m[32m9	Tracey	171[m
+[32m+[m[32m4	Mansfield	139[m
+[32m+[m[32m6	Webster	152[m
+[32m+[m[32m10	Coleman	170[m
+[32m+[m[32m9	Vaughan	175[m
+[32m+[m[32m5	Foster	142[m
+[32m+[m[32m11	Gate	170[m
+[32m+[m[32m2	Enderson	125[m
+[32m+[m[32m7	Douglas	159[m
+[32m+[m[32m3	Kelly	136[m
+[32m+[m[32m6	Porter	150[m
+[32m+[m[32m1	Elmers	120[m
+[32m+[m[32m1	Black	124[m
+[32m+[m[32m2	Backer	128[m
+[32m+[m[32m8	Finch	163[m
+[32m+[m[32m2	Mathews	125[m
+[32m+[m[32m4	Adderiy	140[m
+[32m+[m[32m5	Livingston	145[m
+[32m+[m[32m5	Winter	148[m
+[32m+[m[32m4	Molligan	142[m
+[32m+[m[32m4	Crossman	135[m
+[32m+[m[32m2	Kelly	132[m
+[32m+[m[32m7	Lewin	162[m
+[32m+[m[32m4	Mason	137[m
+[32m+[m[32m3	Eddington	131[m
+[32m+[m[32m8	Gardner	165[m
+[32m+[m[32m3	Hardman	138[m
+[32m+[m[32m9	Ferguson	174[m
+[32m+[m[32m3	Brickman	133[m
+[32m+[m[32m9	Webster	169[m
+[32m+[m[32m10	Hailey	166[m
+[32m+[m[32m11	Hancock	173[m
+[32m+[m[32m7	Wayne	155[m
+[32m+[m[32m9	Miers	174[m
+[32m+[m[32m9	Hawkins	171[m
+[32m+[m[32m9	Miller	166[m
+[32m+[m[32m3	Molligan	132[m
+[32m+[m[32m4	Wallace	140[m
+[32m+[m[32m7	Michaelson	165[m
+[32m+[m[32m1	Daniels	126[m
+[32m+[m[32m9	Daniels	166[m
+[32m+[m[32m8	Nyman	161[m
+[32m+[m[32m5	Alsopp	141[m
+[32m+[m[32m9	Campbell	167[m
+[32m+[m[32m11	Saunder	174[m
+[32m+[m[32m7	Mackenzie	155[m
+[32m+[m[32m9	Mathews	175[m
+[32m+[m[32m8	Macey	167[m
+[32m+[m[32m8	Adderiy	167[m
+[32m+[m[32m5	Ogden	145[m
+[32m+[m[32m5	Walkman	141[m
+[32m+[m[32m7	Ralphs	158[m
+[32m+[m[32m2	Parkinson	130[m
+[32m+[m[32m8	Ferguson	162[m
+[32m+[m[32m10	Haig	167[m
+[32m+[m[32m6	Taft	150[m
+[32m+[m[32m7	Peterson	156[m
